@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.cpan228</groupId>
-	<artifactId>world-cup-fan-hub-week-3</artifactId>
+	<artifactId>world-cup-fan-hub-week-5and6</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>World Cup Fan Hub - Week 3</name>
+	<name>World Cup Fan Hub - Week 5,6</name>
 	<description/>
 	<url/>
 	<licenses>
@@ -86,6 +86,26 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
 		</dependency>
+		
+		<!-- Spring Security -->
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-security</artifactId>
+			</dependency>
+
+		<!-- Thymeleaf Spring Security integration -->
+			<dependency>
+				<groupId>org.thymeleaf.extras</groupId>
+				<artifactId>thymeleaf-extras-springsecurity6</artifactId>
+			</dependency>
+
+		<!-- Spring Security testing -->
+			<dependency>
+				<groupId>org.springframework.security</groupId>
+				<artifactId>spring-security-test</artifactId>
+				<scope>test</scope>
+			</dependency>
+
 	</dependencies>
 
 	<build>
