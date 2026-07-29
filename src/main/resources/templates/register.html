@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - World Cup Fan Hub</title>
+</head>
+<body>
+
+    <h1>Create Account</h1>
+
+    <p th:if="${param.error}">
+        That username already exists. Please choose another username.
+    </p>
+
+    <form th:action="@{/register}" th:object="${user}" method="post">
+
+        <div>
+            <label for="username">Username:</label>
+            <input
+                type="text"
+                id="username"
+                th:field="*{username}"
+                required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="password">Password:</label>
+            <input
+                type="password"
+                id="password"
+                th:field="*{password}"
+                required>
+        </div>
+
+        <br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a th:href="@{/login}">Login here</a>
+    </p>
+
+</body>
+</html>
