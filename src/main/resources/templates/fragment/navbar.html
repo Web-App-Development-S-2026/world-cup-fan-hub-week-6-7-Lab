@@ -1,4 +1,7 @@
-<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark mb-4">
+<nav th:fragment="navbar"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+    class="navbar navbar-expand-lg navbar-dark mb-4">
     <div class="container">
         <a class="navbar-brand" th:href="@{/}">⚽ World Cup Fan & Event Hub</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -8,11 +11,15 @@
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/matches}">Matches</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/create-match}">Create Match</a></li>
+                <li class="nav-item"><a class="nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/create-match}">Create Match</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/events}">Events</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/create-event}">Create Event</a></li>
+                <li class="nav-item"><a class="nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/create-event}">Create Event</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+                <li class="nav-item"><a class="nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/h2-console}">H2 Console</a></li>
             </ul>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="POST">
+                <button type="submit" class="btn btn-submit w-100 py-2">Log Out</button>
+            </form>
         </div>
     </div>
 </nav>
