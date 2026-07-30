@@ -42,7 +42,7 @@
             <h1 class="display-5 fw-bold text-dark">Watch Events</h1>
             <p class="lead text-muted">Join fellow fans at watch parties for the World Cup games!</p>
         </div>
-        <div class="col-auto">
+        <div class="col-auto" sec:authorize="hasRole('ADMIN')">
             <a th:href="@{/create-event}" class="btn btn-success fw-bold px-4">+ Create Event</a>
         </div>
     </div>

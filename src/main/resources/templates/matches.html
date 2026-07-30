@@ -23,7 +23,7 @@
             <p class="lead text-muted">Keep track of the upcoming head-to-head fixtures.</p>
         </div>
         <div class="col-auto">
-            <a th:href="@{/create-match}" class="btn btn-success fw-bold px-4">+ Schedule Match</a>
+            <a th:href="@{/create-match}" class="btn btn-success fw-bold px-4" sec:authorize="hasRole('ADMIN')">+ Schedule Match</a>
         </div>
     </div>
 
