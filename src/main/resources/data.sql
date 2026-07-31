@@ -65,13 +65,3 @@ INSERT INTO MATCHES (home_team_id, away_team_id, match_time, status, home_score,
 INSERT INTO MATCHES (home_team_id, away_team_id, match_time, status, home_score, away_score) VALUES (3, 4, '2026-06-16 20:00:00', 'SCHEDULED', 0, 0);
 INSERT INTO MATCHES (home_team_id, away_team_id, match_time, status, home_score, away_score) VALUES (7, 8, '2026-06-17 19:00:00', 'SCHEDULED', 0, 0);
 
--- Seed watch events
-INSERT INTO WATCH_EVENTS (title, venue, capacity, event_time, match_id) VALUES ('Opening Ceremony Party', 'MetLife Stadium', 100, '2026-06-15 17:00:00', 1);
-INSERT INTO WATCH_EVENTS (title, venue, capacity, event_time, match_id) VALUES ('Canada vs USA Watch Party', 'Toronto Pub', 50, '2026-06-15 18:00:00', 1);
-INSERT INTO WATCH_EVENTS (title, venue, capacity, event_time, match_id) VALUES ('Mexico vs Panama Live', 'Mexico Plaza', 150, '2026-06-16 19:30:00', 2);
-INSERT INTO WATCH_EVENTS (title, venue, capacity, event_time, match_id) VALUES ('Superclasico Watch Party', 'Copacabana Beach', 200, '2026-06-17 18:00:00', 3);
-INSERT INTO WATCH_EVENTS (title, venue, capacity, event_time, match_id) VALUES ('Small Fan gathering', 'Johns House', 15, '2026-06-15 18:00:00', 1);
-INSERT INTO WATCH_EVENTS (title, venue, capacity, event_time, match_id) VALUES ('Toronto Downtown Screening', 'Yonge-Dundas Square', 500, '2026-06-15 18:00:00', 1);
-INSERT INTO WATCH_EVENTS (title, venue, capacity, event_time, match_id) VALUES ('Vip Sports Bar Event', 'Real Sports Bar', 80, '2026-06-17 19:00:00', 3);
-
-
