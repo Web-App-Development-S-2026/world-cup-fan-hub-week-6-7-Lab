@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html xmlns:th="http://thymeleaf.org" xmlns:sec="http://thymeleaf.org/extras/spring-security" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${pageTitle}">World Cup Hub - Static Preview</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom CSS -->
+   
+    <link href="https://jsdelivr.net" rel="stylesheet">
+   
     <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
-<!-- Navigation -->
+
 <nav th:replace="~{fragment/navbar :: navbar}"></nav>
-<!-- Main Content -->
+
 <div class="container">
     <div class="row mb-4 align-items-center">
         <div class="col">
@@ -24,7 +24,7 @@
         </div>
     </div>
 
-    <!-- Search / Filter Form -->
+    
     <div class="card border-0 shadow-sm p-4 mb-4 bg-light">
         <form method="get" action="/" class="row g-3 align-items-end">
             <!-- Hidden inputs to preserve sorting and page size when filtering -->
@@ -55,13 +55,13 @@
         </form>
     </div>
 
-    <!-- Empty State -->
+   
     <div th:if="${#lists.isEmpty(teams)}" class="alert alert-warning text-center p-5 shadow-sm" role="alert">
         <h4 class="alert-heading fw-bold">No Teams Found Matching Criteria</h4>
         <p class="mb-0">Try clearing your filters or checking your search query.</p>
     </div>
 
-    <!-- Table List of Teams -->
+    
     <div th:unless="${#lists.isEmpty(teams)}" class="table-responsive shadow-sm rounded mb-4">
         <table class="table table-hover table-striped align-middle bg-white mb-0">
             <thead class="table-dark">
@@ -95,7 +95,7 @@
                     <a class="text-white text-decoration-none d-flex align-items-center gap-1"
                        th:href="@{/(page=${currentPage}, size=${pageSize}, sort='rank', direction=${sort == 'rank' && direction == 'ASC' ? 'DESC' : 'ASC'}, search=${search}, filterType=${filterType})}">
                         FIFA Rank
-                        <span th:if="${sort == 'rank'}" th:text="${direction == 'ASC' ? '↑' : '↓'}"></span>
+                        <span th:if="${sort == 'rank'}" th:text="${direction == 'ASC' ? '↑' : 'float'}"></span>
                         <span th:unless="${sort == 'rank'}" class="text-muted small">↕</span>
                     </a>
                 </th>
@@ -125,9 +125,9 @@
         </table>
     </div>
 
-    <!-- Pagination Controls -->
+  
     <div th:if="${totalPages > 0}" class="d-flex flex-column flex-sm-row justify-content-between align-items-center mt-2 mb-5 gap-3">
-        <!-- Display Paging Info -->
+      
         <div class="text-muted small">
             Page <span class="fw-bold" th:text="${currentPage + 1}">1</span> of
             <span class="fw-bold" th:text="${totalPages}">1</span>
@@ -143,21 +143,17 @@
                 </li>
 
                 <!-- Previous Page -->
-                <li class="page-item" th:classappend="${!hasPrevious} ? 'disabled'">
+                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
                     <a class="page-link" th:href="@{/(page=${currentPage - 1}, size=${pageSize}, sort=${sort}, direction=${direction}, search=${search}, filterType=${filterType})}">Previous</a>
                 </li>
 
-                <!-- Page Numbers -->
-                <th:block th:if="${totalPages > 0}">
-                    <li class="page-item" th:each="p : ${#numbers.sequence(0, totalPages - 1)}"
-                        th:classappend="${p == currentPage} ? 'active'"
-                        th:if="${p >= currentPage - 2 && p <= currentPage + 2}">
-                        <a class="page-link" th:href="@{/(page=${p}, size=${pageSize}, sort=${sort}, direction=${direction}, search=${search}, filterType=${filterType})}" th:text="${p + 1}">1</a>
-                    </li>
-                </th:block>
+                
+                <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:classappend="${currentPage == i} ? 'active'">
+                    <a class="page-link" th:href="@{/(page=${i}, size=${pageSize}, sort=${sort}, direction=${direction}, search=${search}, filterType=${filterType})}" th:text="${i + 1}">1</a>
+                </li>
 
                 <!-- Next Page -->
-                <li class="page-item" th:classappend="${!hasNext} ? 'disabled'">
+                <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
                     <a class="page-link" th:href="@{/(page=${currentPage + 1}, size=${pageSize}, sort=${sort}, direction=${direction}, search=${search}, filterType=${filterType})}">Next</a>
                 </li>
 
@@ -169,7 +165,8 @@
         </nav>
     </div>
 </div>
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="https://jsdelivr.net"></script>
 </body>
 </html>
