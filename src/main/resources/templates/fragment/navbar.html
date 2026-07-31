@@ -8,10 +8,22 @@
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/matches}">Matches</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/create-match}">Create Match</a></li>
+                <!-- Only Admin can see Create Match -->
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/create-match}">Create Match</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/events}">Events</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/create-event}">Create Event</a></li>
+                <!-- Only Admin can see Create Event -->
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/create-event}">Create Event</a></li>
                 <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+                
+                <!-- Dynamic Login and Register or Logout -->
+                <li class="nav-item" sec:authorize="!isAuthenticated()">
+                    <a class="nav-link fw-bold text-warning" th:href="@{/login}">Login / Register</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-link nav-link border-0 fw-bold text-danger">Logout <span sec:authentication="name"></span></button>
+                    </form>
+                </li>
             </ul>
         </div>
     </div>
