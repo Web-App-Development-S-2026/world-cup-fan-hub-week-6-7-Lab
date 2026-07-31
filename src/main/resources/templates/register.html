@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - World Cup Hub</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS Link -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<!-- Navigation -->
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<!-- Main Content -->
+<div class="container">
+  <div class="row justify-content-center align-items-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card border-0 shadow-sm p-4 mb-4 bg-light">
+        <div class="card-header text-center">
+          <h2>Register</h2>
+        </div>
+
+        <div class="card-body">
+
+          <!-- Registration Error -->
+          <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+          <!-- Registration Form-->
+          <form th:action="@{/register}" th:object="${user}" method="post">
+
+            <div class="mb-3">
+              <label for="username" class="form-label fw-bold">Username</label>
+              <input type="text" id="username" name="username" class="form-control" placeholder="Enter username" required autofocus>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label fw-bold">Password</label>
+              <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+          </form>
+
+          <p class="mt-3 text-center">Already registered? <a href="/login">Log in</a></p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
