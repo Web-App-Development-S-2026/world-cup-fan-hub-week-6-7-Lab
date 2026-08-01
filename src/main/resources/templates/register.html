@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | World Cup Event Hub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #f2f5f8;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+            color: #7a1538;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #7a1538;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5e102b;
+        }
+
+        .error-message {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            color: #842029;
+            background: #f8d7da;
+            text-align: center;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        a {
+            color: #7a1538;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-card">
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">
+        Register as a World Cup Event Hub user
+    </p>
+
+    <div
+            th:if="${errorMessage}"
+            th:text="${errorMessage}"
+            class="error-message">
+    </div>
+
+    <form th:action="@{/register}" method="post">
+
+        <label for="username">Username</label>
+
+        <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Choose a username"
+                required>
+
+        <label for="password">Password</label>
+
+        <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Choose a password"
+                required>
+
+        <label for="confirmPassword">Confirm Password</label>
+
+        <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Enter the password again"
+                required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a th:href="@{/login}">Return to login</a>
+    </div>
+
+</div>
+
+</body>
+</html>
