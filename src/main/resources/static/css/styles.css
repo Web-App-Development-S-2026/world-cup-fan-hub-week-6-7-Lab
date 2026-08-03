@@ -21,6 +21,16 @@ body {
     font-weight: bold;
 }
 
+.navbar .btn-link {
+    color: #fff !important;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+}
+
+.navbar .btn-link:hover {
+    color: #FFD700 !important;
+}
+
 /* Home Page Specific */
 .team-card {
     transition: transform 0.2s;
