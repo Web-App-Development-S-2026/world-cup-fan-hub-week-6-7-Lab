@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f3f3;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .register-container {
+            width: 350px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 89x;
+            box-shadow: 0 5px 13px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 21px;
+            padding: 11px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #dc0000;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+
+        <h1>Create Account</h1>
+
+        <p class="error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
+
+        <form th:action="@{/register}"
+              th:object="${user}"
+              method="post">
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                th:field="*{username}"
+                required
+                autofocus
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                th:field="*{password}"
+                required
+            >
+
+            <button type="submit">
+                Register
+            </button>
+        </form>
+
+        <div class="login-link">
+            <a th:href="@{/login}">
+                Have an account already? Log in.
+            </a>
+        </div>
+
+    </div>
+</body>
+</html>
