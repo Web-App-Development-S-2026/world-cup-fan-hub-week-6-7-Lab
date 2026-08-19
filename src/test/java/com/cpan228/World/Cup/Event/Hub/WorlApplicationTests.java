@@ -64,7 +64,7 @@ class WorlApplicationTests {
                 .param("title", "Grand Finale Watch Party")
                 .param("venue", "MetLife Stadium")
                 .param("capacity", "100")
-                .param("eventTime", "2026-08-15T18:00")
+                .param("eventTime", "2026-08-30T18:00")
                 .param("match.id", "1"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/events"));
