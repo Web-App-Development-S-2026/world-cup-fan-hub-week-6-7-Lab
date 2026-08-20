@@ -1,7 +1,5 @@
-<!--matches.html-->
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +11,7 @@
 </head>
 <body>
 <!-- Navigation -->
-<div th:replace="fragment/navbar :: navbar"></div>
+<div th:replace="~{fragment/navbar :: navbar}"></div>
 
 <!-- Main Content -->
 <div class="container">
@@ -22,7 +20,7 @@
             <h1 class="display-5 fw-bold text-dark">Scheduled Matches</h1>
             <p class="lead text-muted">Keep track of the upcoming head-to-head fixtures.</p>
         </div>
-        <div class="col-auto">
+        <div class="col-auto" sec:authorize="hasRole('ADMIN')">
             <a th:href="@{/create-match}" class="btn btn-success fw-bold px-4">+ Schedule Match</a>
         </div>
     </div>
